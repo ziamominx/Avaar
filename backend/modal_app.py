@@ -1,6 +1,6 @@
-"""Deploy from the configured Avaar machine with modal deploy backend/modal_app.py.
+"""Deploy from a clean checkout with modal deploy backend/modal_app.py.
 
-Only model assets and inference code are packaged. Never mount the project
+Only code and a public model manifest are packaged. Never mount the project
 root, jobs, cache directories, or a person's calibrated V5 profile.
 """
 from pathlib import Path
@@ -39,28 +39,27 @@ def deployment_files():
         "avatar_render.py", "export_video.py", "face_track.py", "realism.py",
         "render_progress.py", "steady_start.py", "v5_quality.py", "scripts/inference.py",
         "musetalk/models/*.py", "musetalk/utils/*.py", "musetalk/utils/face_detection/**/*.py",
-        "musetalk/utils/face_parsing/*.py", "musetalk/utils/face_detection/detection/sfd/s3fd.pth",
-        "models/musetalkV15/unet.pth", "models/musetalkV15/musetalk.json",
-        "models/sd-vae/config.json", "models/sd-vae/diffusion_pytorch_model.bin",
-        "models/whisper/config.json", "models/whisper/preprocessor_config.json",
-        "models/whisper/pytorch_model.bin", "models/face-parse-bisent/79999_iter.pth",
-        "models/face-parse-bisent/resnet18-5c106cde.pth",
+        "musetalk/utils/face_parsing/*.py",
     ):
         paths = sorted(muse.glob(pattern))
         if not paths:
             raise FileNotFoundError(pattern)
         for path in paths:
             yield path, "/srv/backend/MuseTalk/" + path.relative_to(muse).as_posix()
-    for folder, names in {
-        "tts/tts_models--multilingual--multi-dataset--xtts_v2":
-            "model.pth config.json speakers_xtts.pth vocab.json hash.md5",
-        "fish-speech-1.5": "config.json model.pth special_tokens.json tokenizer.tiktoken "
-            "firefly-gan-vq-fsq-8x1024-21hz-generator.pth",
-    }.items():
-        for name in names.split():
-            yield ROOT / "models" / folder / name, f"/srv/models/{folder}/{name}"
-    for name in ("2DFAN4-11f355bf06.pth.tar", "s3fd-619a316812.pth"):
-        yield Path.home()/".cache"/"torch"/"hub"/"checkpoints"/name, "/srv/torch/hub/checkpoints/"+name
+weights = modal.Volume.from_name("avaar-public-models-v1", create_if_missing=True)
+loader = modal.Image.debian_slim(python_version="3.11")
+if modal.is_local():
+    for name in ("model_cache.py", "model_manifest.json"):
+        src = str(ROOT / "backend" / name)
+        loader = loader.add_local_file(src, remote_path="/srv/backend/" + name)
+        image = image.add_local_file(src, remote_path="/srv/backend/" + name)
+
+@app.function(image=loader, volumes={"/model-cache": weights}, timeout=3600, max_containers=1)
+def cache_models():
+    import sys
+    sys.path.insert(0, "/srv/backend")
+    import model_cache
+    return model_cache.populate(weights)
 
 if modal.is_local():
     for source, destination in deployment_files():
@@ -71,6 +70,7 @@ if modal.is_local():
 # Keep status polling and cancellation on the same worker as the in-memory GPU queue.
 @app.function(image=image, gpu="T4", timeout=14400, max_containers=1,
               scaledown_window=300, volumes={
+                  "/model-cache": weights.read_only(),
                   "/srv/backend/jobs": modal.Volume.from_name("avaar-jobs-data", create_if_missing=True),
                   "/srv/backend/avatars": modal.Volume.from_name("avaar-avatars-data", create_if_missing=True),
               })
@@ -79,5 +79,10 @@ if modal.is_local():
 def fastapi_app():
     import sys
     sys.path.insert(0, "/srv/backend")
+    import model_cache
+    if not model_cache.available():
+        cache_models.remote()
+        weights.reload()
+    model_cache.link_files()
     from main import app as api
     return api
