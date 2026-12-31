@@ -53,7 +53,16 @@ image = (
     )
     .run_commands(
         "git clone https://github.com/TMElyralab/MuseTalk.git /app/MuseTalk",
-        "cd /app/MuseTalk && bash fetch_models.sh",
+        "mkdir -p /app/MuseTalk/models/musetalkV15 /app/MuseTalk/models/sd-vae /app/MuseTalk/models/whisper /app/MuseTalk/models/face-parse-bisent",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/musetalkV15/musetalk.json https://huggingface.co/TMElyralab/MuseTalk/resolve/main/musetalkV15/musetalk.json",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/musetalkV15/unet.pth https://huggingface.co/TMElyralab/MuseTalk/resolve/main/musetalkV15/unet.pth",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/sd-vae/config.json https://huggingface.co/stabilityai/sd-vae-ft-mse/resolve/main/config.json",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/sd-vae/diffusion_pytorch_model.bin https://huggingface.co/stabilityai/sd-vae-ft-mse/resolve/main/diffusion_pytorch_model.bin",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/whisper/config.json https://huggingface.co/openai/whisper-tiny/resolve/main/config.json",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/whisper/pytorch_model.bin https://huggingface.co/openai/whisper-tiny/resolve/main/pytorch_model.bin",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/whisper/preprocessor_config.json https://huggingface.co/openai/whisper-tiny/resolve/main/preprocessor_config.json",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/face-parse-bisent/79999_iter.pth https://huggingface.co/ManyOtherFunctions/face-parse-bisent/resolve/main/79999_iter.pth",
+        "curl -sSL --retry 5 -o /app/MuseTalk/models/face-parse-bisent/resnet18-5c106cde.pth https://download.pytorch.org/models/resnet18-5c106cde.pth",
         "mkdir -p /app/MuseTalk/utils/face_detection/detection/sfd",
         "curl -sSL --retry 5 -o /app/MuseTalk/utils/face_detection/detection/sfd/s3fd.pth "
         "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth",
