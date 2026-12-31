@@ -43,7 +43,7 @@ RUN git clone https://github.com/Rudrabha/Wav2Lip.git /app/Wav2Lip && \
       "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth"
 
 # Copy backend application code + patched Wav2Lip inference.py
-COPY Wav2Lip/inference.py /app/Wav2Lip/inference.py
+COPY wav2lip_inference.py /app/Wav2Lip/inference.py
 COPY main.py voice_clone.py lip_sync.py video_utils.py ./
 
 EXPOSE 8000
