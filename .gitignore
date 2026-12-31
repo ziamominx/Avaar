@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files & secrets
 .env*
+!.env.example
 *.key
 credentials*.json
 *secrets*.json
