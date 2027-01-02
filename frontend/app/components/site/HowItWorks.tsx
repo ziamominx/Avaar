@@ -1,5 +1,3 @@
-"use client";
-
 import { FileVideo, MessageSquareText, Cpu, Download } from "lucide-react";
 import Reveal from "./Reveal";
 

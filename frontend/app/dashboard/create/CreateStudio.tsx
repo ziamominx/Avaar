@@ -6,7 +6,7 @@ import { Lock, ScrollText, ServerCrash, TriangleAlert } from "lucide-react";
 import ProcessingStatus from "../../components/ProcessingStatus";
 import VideoResult from "../../components/VideoResult";
 import VideoUpload from "../../components/VideoUpload";
-import { UPLOAD_RULES } from "../../components/site/Guidelines";
+import { UPLOAD_RULES } from "../../lib/rules";
 import { planById } from "../../lib/plans";
 import { planMinutes, useSession } from "../../lib/session";
 

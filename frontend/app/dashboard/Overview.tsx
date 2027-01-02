@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { planById } from "../lib/plans";
 import { planMinutes, useHydrated, useSession } from "../lib/session";
-import { UPLOAD_RULES } from "../components/site/Guidelines";
+import { UPLOAD_RULES } from "../lib/rules";
 import StatusPill from "./StatusPill";
 import UsageChart from "./UsageChart";
 

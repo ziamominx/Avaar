@@ -1,5 +1,3 @@
-"use client";
-
 import { BadgeCheck, Flag, IndianRupee, ShieldCheck } from "lucide-react";
 import Reveal from "./Reveal";
 

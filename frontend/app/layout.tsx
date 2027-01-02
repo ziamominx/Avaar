@@ -65,6 +65,7 @@ export default function RootLayout({
     <html lang="en" className={`h-full antialiased`}>
       <head>
         {/* Display face for the wordmark + headings (spec'd font, hosted CDN) */}
+        <link rel="preconnect" href="https://db.onlinewebfonts.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
           href="https://db.onlinewebfonts.com/c/8b75d9dcff6a48c35a46656192adf019?family=FSP+DEMO+-+PODIUM+Sharp+4.11"

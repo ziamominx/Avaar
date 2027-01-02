@@ -1,10 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 
-const HERO_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260606_154941_df1a96e1-a06f-450c-bd02-d863414cc1a0.mp4";
+const HERO_VIDEO = "/hero.mp4";
 
 const POINTS = [
   "One recording becomes an unlimited avatar",
@@ -27,12 +24,14 @@ export default function AuthShell({
       {/* Brand panel */}
       <div className="relative hidden w-1/2 overflow-hidden lg:block">
         <video
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full bg-ink-950 object-cover"
           src={HERO_VIDEO}
+          poster="/hero-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/40" />
 

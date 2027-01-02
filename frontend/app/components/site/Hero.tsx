@@ -1,11 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Award, Crown } from "lucide-react";
 import Navbar from "./Navbar";
 
-const HERO_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260606_154941_df1a96e1-a06f-450c-bd02-d863414cc1a0.mp4";
+const HERO_VIDEO = "/hero.mp4";
 
 const STATS = [
   { value: "12", label: "Output languages" },
@@ -18,13 +15,14 @@ export default function Hero() {
     <section className="relative min-h-svh w-full overflow-hidden">
       {/* Background video — static frame, no CSS animation on top, so the loop stays smooth */}
       <video
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full bg-ink-950 object-cover"
         src={HERO_VIDEO}
+        poster="/hero-poster.jpg"
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         disablePictureInPicture
       />
 
