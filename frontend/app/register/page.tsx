@@ -5,6 +5,9 @@ import RegisterForm from "./RegisterForm";
 
 export const metadata: Metadata = {
   title: "Create account — Persona AI",
+  description: "Create your Persona AI account, pick a minute pack, and upload your first recording.",
+  alternates: { canonical: "/register" },
+  robots: { index: false, follow: false },
 };
 
 export default function RegisterPage() {

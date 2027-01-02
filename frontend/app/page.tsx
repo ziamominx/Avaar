@@ -11,6 +11,7 @@ import PricingSection from "./components/site/PricingSection";
 import Founder from "./components/site/Founder";
 import Footer from "./components/site/Footer";
 import ScrollProgress from "./components/site/ScrollProgress";
+import StickyCTA from "./components/site/StickyCTA";
 
 export default function Home() {
   return (
@@ -58,6 +59,7 @@ export default function Home() {
       </section>
 
       <Footer />
+      <StickyCTA />
     </>
   );
 }

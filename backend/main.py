@@ -20,12 +20,13 @@ import shutil
 import json
 import psutil
 import threading
+import time
 import uuid
 from pathlib import Path
 from typing import Any
 
 import aiofiles
-from fastapi import BackgroundTasks, FastAPI, File, Form, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, Form, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
@@ -35,7 +36,10 @@ app = FastAPI(title="AI Video Dubbing API")
 
 _cors_origins = [
     origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000,https://avaar-delta.vercel.app",
+    ).split(",")
     if origin.strip()
 ]
 
@@ -55,6 +59,21 @@ jobs: dict[str, dict[str, Any]] = {}
 
 # Serialize GPU jobs so concurrent requests don't OOM a 4 GB GPU
 _gpu_lock = threading.Lock()
+
+# Simple in-memory per-client rate limit for /process (one container).
+_rate_hits: dict[str, list[float]] = {}
+_RATE_LIMIT = int(os.getenv("RATE_LIMIT_PROCESS", "30"))
+_RATE_WINDOW = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "600"))
+
+def _allow_process(client: str) -> bool:
+    now = time.time()
+    hits = [t for t in _rate_hits.get(client, []) if now - t < _RATE_WINDOW]
+    if len(hits) >= _RATE_LIMIT:
+        _rate_hits[client] = hits
+        return False
+    hits.append(now)
+    _rate_hits[client] = hits
+    return True
 
 def warm_models():
     with _gpu_lock:
@@ -200,6 +219,7 @@ def run_pipeline(job_id: str, job_dir: Path, text: str, language: str, mode: str
 
 @app.post("/process")
 async def process_video(
+    request: Request,
     background_tasks: BackgroundTasks,
     video: UploadFile | None = File(default=None),
     avatar_key: str = Form(default=""),
@@ -210,6 +230,16 @@ async def process_video(
     voice_mode: str = Form(default="v5"),
 ) -> JSONResponse:
     """Accept a video upload + new script and start the dubbing pipeline."""
+    client = (
+        request.headers.get("cf-connecting-ip")
+        or request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        or (request.client.host if request.client else "unknown")
+    )
+    if not _allow_process(client):
+        return JSONResponse(
+            {"error": "Too many render requests. Please try again later."},
+            status_code=429,
+        )
     if voice_mode not in {"v5", "direct"} or (voice_mode == "direct" and language != "en"):
         return JSONResponse({"error":"Unsupported voice mode for this language"},status_code=422)
     if mode not in {"preview","balanced","ultra"}:

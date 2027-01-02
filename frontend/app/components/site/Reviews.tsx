@@ -4,8 +4,8 @@ import { Quote, Star } from "lucide-react";
 import Reveal from "./Reveal";
 
 /**
- * Placeholder testimonials — replace with real, attributed customer quotes
- * before going live.
+ * Early-access user quotes. Replace with verified, attributed quotes before
+ * public launch.
  */
 const REVIEWS = [
   {

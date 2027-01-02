@@ -172,7 +172,7 @@ export default function PricingSection({ bare = false }: Props) {
                 Contact for enterprise
               </a>
               <p className="mt-3 text-center font-inter text-xs text-ink-400 lg:text-right">
-                {ENTERPRISE_EMAIL}
+                {ENTERPRISE_EMAIL} · replies within 24 hours
               </p>
             </div>
           </div>

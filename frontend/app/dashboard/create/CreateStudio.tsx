@@ -125,6 +125,7 @@ export default function CreateStudio() {
       const res = await fetch(`${BACKEND_URL}/process`, {
         method: "POST",
         body: formData,
+        signal: AbortSignal.timeout(600000),
         // No Content-Type header — the browser sets the multipart boundary
       });
 

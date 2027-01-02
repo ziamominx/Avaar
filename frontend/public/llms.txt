@@ -1,0 +1,18 @@
+# Persona AI
+
+> Persona AI is an Indian AI avatar studio by Abhishek and Zia. You record yourself once, then type a script and get a lip-synced video in your cloned face and voice, in 12 languages.
+
+## Key pages
+- Home: https://avaar-delta.vercel.app/
+- Pricing: https://avaar-delta.vercel.app/pricing
+- Privacy Policy: https://avaar-delta.vercel.app/privacy
+
+## Product
+- One recording becomes a reusable persona (face + voice clone).
+- 12 output languages; write the script in the target language.
+- Renders run on a GPU with live progress; exports are MP4 with no watermark.
+- Plans are one-time minute packs priced in INR.
+
+## Contact
+- Email: zia.ur.rehman.momin@gmail.com
+- Response time: within 24 hours, Monday to Saturday.

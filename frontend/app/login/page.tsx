@@ -5,6 +5,9 @@ import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
   title: "Sign in — Persona AI",
+  description: "Sign in to your Persona AI studio to manage personas and renders.",
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: false },
 };
 
 export default function LoginPage() {

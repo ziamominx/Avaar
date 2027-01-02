@@ -29,6 +29,7 @@ const COLUMNS = [
       { label: "About the founders", href: "/#founder" },
       { label: "Reviews", href: "/#reviews" },
       { label: "Enterprise", href: "/pricing#pricing" },
+      { label: "Privacy Policy", href: "/privacy" },
     ],
   },
 ];
@@ -87,7 +88,8 @@ export default function Footer() {
             Pillai College of Engineering. All rights reserved.
           </p>
           <p className="font-inter text-xs text-ink-600">
-            Upload only footage you own or have written consent to clone.
+            Upload only footage you own or have written consent to clone. We
+            reply within 24 hours, Monday to Saturday.
           </p>
         </div>
       </div>

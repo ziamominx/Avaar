@@ -4,12 +4,20 @@ import PricingSection from "../components/site/PricingSection";
 import Footer from "../components/site/Footer";
 import ScrollProgress from "../components/site/ScrollProgress";
 import Reveal from "../components/site/Reveal";
+import Breadcrumbs from "../components/site/Breadcrumbs";
 import { ENTERPRISE_EMAIL, PLANS, formatINR } from "../lib/plans";
 
 export const metadata: Metadata = {
   title: "Pricing — Persona AI",
   description:
     `One-time minute packs for AI avatar video: ${PLANS.map((p) => `${formatINR(p.price)} for ${p.minutes} minutes`).join(", ")}. Enterprise plans on request.`,
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "Pricing — Persona AI",
+    description:
+      "One-time minute packs for AI avatar video, priced in INR. No subscription, no watermark.",
+    url: "/pricing",
+  },
 };
 
 const FAQS = [
@@ -56,6 +64,9 @@ export default function PricingPage() {
       <section className="relative overflow-hidden bg-ink-950 pb-6 pt-20 sm:pt-28">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+          <div className="mb-10">
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Pricing" }]} />
+          </div>
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-accent" />
             <span className="font-inter text-[11px] uppercase tracking-[0.3em] text-accent-bright">
