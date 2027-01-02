@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 
-const HERO_VIDEO = "/hero.mp4";
-
 const POINTS = [
   "One recording becomes an unlimited avatar",
   "Your own cloned voice, in 12 languages",
@@ -25,14 +23,16 @@ export default function AuthShell({
       <div className="relative hidden w-1/2 overflow-hidden lg:block">
         <video
           className="absolute inset-0 h-full w-full bg-ink-950 object-cover"
-          src={HERO_VIDEO}
           poster="/hero-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-        />
+        >
+          <source media="(min-width: 768px)" src="/hero-1440.mp4" type="video/mp4" />
+          <source src="/hero-mobile.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/40" />
 
         <div className="relative flex h-full flex-col justify-between p-12">

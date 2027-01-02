@@ -70,7 +70,8 @@ backend/Wav2Lip/temp/
 *.mp4
 *.avi
 *.wav
-!frontend/public/hero.mp4
+!frontend/public/hero-1440.mp4
+!frontend/public/hero-mobile.mp4
 
 /audit/
 /models/

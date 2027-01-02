@@ -2,8 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, Award, Crown } from "lucide-react";
 import Navbar from "./Navbar";
 
-const HERO_VIDEO = "/hero.mp4";
-
 const STATS = [
   { value: "12", label: "Output languages" },
   { value: "1", label: "Video to clone you" },
@@ -16,7 +14,6 @@ export default function Hero() {
       {/* Background video — static frame, no CSS animation on top, so the loop stays smooth */}
       <video
         className="absolute inset-0 h-full w-full bg-ink-950 object-cover"
-        src={HERO_VIDEO}
         poster="/hero-poster.jpg"
         autoPlay
         muted
@@ -24,7 +21,10 @@ export default function Hero() {
         playsInline
         preload="metadata"
         disablePictureInPicture
-      />
+      >
+        <source media="(min-width: 768px)" src="/hero-1440.mp4" type="video/mp4" />
+        <source src="/hero-mobile.mp4" type="video/mp4" />
+      </video>
 
       {/* Legibility scrims — vertical for the nav/edges, horizontal for the copy */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/20 sm:via-black/45 sm:to-transparent" />
